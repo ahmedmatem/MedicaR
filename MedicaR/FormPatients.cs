@@ -63,5 +63,37 @@ namespace MedicaR
         {
             ReloadPatientsInTable();
         }
+
+        private void buttonEdit_Click(object sender, EventArgs e)
+        {
+            var patientForEdit = (Patient)patientBindingSource.Current;
+            if(patientForEdit is not null)
+            {
+                var editPatientForm = new FormEditPatient(patientForEdit);
+                if(editPatientForm.ShowDialog() == DialogResult.OK)
+                {
+                    var updatedPatient = editPatientForm.PatientForEdit;
+                    UpdatePatientInDb(updatedPatient);
+                    ReloadPatientsInTable();
+                }
+            }            
+        }
+
+        private void UpdatePatientInDb(Patient updatedPatient)
+        {
+            using (var context = new HealthDbContext())
+            {
+                var patientFromDb = context.Patients.Find(updatedPatient.PatientId);
+                if (patientFromDb is not null)
+                {
+                    patientFromDb.FirstName = updatedPatient.FirstName;
+                    patientFromDb.LastName = updatedPatient.LastName;
+                    patientFromDb.Pin = updatedPatient.Pin;
+                    patientFromDb.Gender = updatedPatient.Gender;
+                    patientFromDb.Phone = updatedPatient.Phone;
+                    context.SaveChanges();
+                }
+            }
+        }
     }
 }

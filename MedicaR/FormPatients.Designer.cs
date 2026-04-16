@@ -122,6 +122,7 @@
             buttonEdit.TabIndex = 3;
             buttonEdit.Text = "Редактирай пациент";
             buttonEdit.UseVisualStyleBackColor = true;
+            buttonEdit.Click += buttonEdit_Click;
             // 
             // buttonDelete
             // 
