@@ -133,9 +133,11 @@
             buttonAdd.TabIndex = 10;
             buttonAdd.Text = "Добавяне";
             buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.Click += buttonAdd_Click;
             // 
             // buttonCancel
             // 
+            buttonCancel.DialogResult = DialogResult.Cancel;
             buttonCancel.Location = new Point(246, 225);
             buttonCancel.Name = "buttonCancel";
             buttonCancel.Size = new Size(146, 23);

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MedicaR.Data;
+using MedicaR.Data.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -26,7 +28,40 @@ namespace MedicaR
         private void buttonAdd_Click(object sender, EventArgs e)
         {
             var addPatientForm = new FormAddPatient();
-            addPatientForm.ShowDialog();
+            if (addPatientForm.ShowDialog() == DialogResult.OK)
+            {
+                var newPatient = addPatientForm.NewPatient;
+                SavePatientInDb(newPatient);
+                ReloadPatientsInTable();
+            }
+        }
+
+        private void SavePatientInDb(Patient newPatient)
+        {
+            using (var context = new HealthDbContext())
+            {
+                context.Patients.Add(newPatient);
+                context.SaveChanges();
+            }
+        }
+
+        private List<Patient> LoadPatientsFromDb()
+        {
+            using (var context = new HealthDbContext())
+            {
+                return context.Patients.ToList();
+            }
+        }
+
+        private void ReloadPatientsInTable()
+        {
+            var allPatients = LoadPatientsFromDb();
+            patientBindingSource.DataSource = allPatients;
+        }
+
+        private void FormPatients_Load(object sender, EventArgs e)
+        {
+            ReloadPatientsInTable();
         }
     }
 }

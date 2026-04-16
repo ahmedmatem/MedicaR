@@ -146,6 +146,7 @@
             Name = "FormPatients";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Пациенти";
+            Load += FormPatients_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatients).EndInit();
             ((System.ComponentModel.ISupportInitialize)patientBindingSource).EndInit();
             ResumeLayout(false);
